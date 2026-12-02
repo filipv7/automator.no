@@ -30,7 +30,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind utilities, precompiled with the Tailwind CLI (see README) -->
   <link rel="stylesheet" href="css/tailwind.css" />
@@ -53,6 +53,7 @@
     "knowsAbout": ["Microsoft 365", "Microsoft Copilot", "Power Automate", "Prosessautomatisering", "Kunstig intelligens"]
   }
   </script>
+
   <style>
     #contact-confirmation {
       box-sizing: border-box;
@@ -67,7 +68,11 @@
       color: #172521;
       box-shadow: 0 1.25rem 4rem #10292240;
     }
-    #contact-confirmation::backdrop { background: #10292299; }
+
+    #contact-confirmation::backdrop {
+      background: #10292299;
+    }
+
     #contact-confirmation .confirmation-icon {
       display: grid;
       place-items: center;
@@ -80,13 +85,36 @@
       font-size: 1.4rem;
       font-weight: 700;
     }
-    #contact-confirmation h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
-    #contact-confirmation p { margin-top: .5rem; line-height: 1.5; }
-    #contact-confirmation .confirmation-actions { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
-    #contact-confirmation button { min-width: 5rem; min-height: 2.75rem; }
-    #contact-confirmation button:focus-visible { outline: 2px solid #155846; outline-offset: 4px; }
+
+    #contact-confirmation h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    #contact-confirmation p {
+      margin-top: .5rem;
+      line-height: 1.5;
+    }
+
+    #contact-confirmation .confirmation-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1.25rem;
+    }
+
+    #contact-confirmation button {
+      min-width: 5rem;
+      min-height: 2.75rem;
+    }
+
+    #contact-confirmation button:focus-visible {
+      outline: 2px solid #155846;
+      outline-offset: 4px;
+    }
   </style>
 </head>
+
 <body class="bg-bg text-ink font-body antialiased">
 
   <a href="#hovedinnhold" class="skip-link">Hopp til hovedinnhold</a>
@@ -95,6 +123,7 @@
   <header class="site-header" id="site-header">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
       <nav class="flex items-center justify-between py-4" aria-label="Hovednavigasjon">
+
         <a href="#hero" class="flex items-center gap-3 group">
           <img src="assets/icon-nav.png" alt="Automator.no logo" class="h-9 w-auto" width="62" height="44" />
           <span class="font-display font-semibold text-lg sm:text-xl tracking-tight text-ink">
@@ -114,6 +143,7 @@
           <span class="block w-6 h-0.5 bg-ink rounded-full transition"></span>
           <span class="block w-6 h-0.5 bg-ink rounded-full transition"></span>
         </button>
+
       </nav>
 
       <div id="mobile-menu" class="mobile-menu">
@@ -133,19 +163,25 @@
 
         <div class="hero-copy" data-reveal>
           <p class="eyebrow">M365 + AI for norske SMB-er</p>
+
           <h1 class="hero-headline">
             Slutt å gjøre<br />
             <span class="text-amber-dark">samme jobb</span><br />
             to ganger
           </h1>
+
           <p class="hero-sub">
             Automator hjelper norske bedrifter med å bruke det de allerede har – Microsoft 365, Copilot og Power Automate – til å fjerne repetitivt arbeid og frigjøre tid til det som faktisk betyr noe.
           </p>
+
           <div class="hero-actions">
             <a href="#kontakt" class="btn btn-primary">Beskriv din prosess</a>
             <a href="#slik-fungerer-det" class="btn btn-ghost">Se hvordan det fungerer</a>
           </div>
-          <p class="hero-trust">Ingen nye systemer å lære. Ingen store investeringer. Bare mer ut av det du allerede betaler for.</p>
+
+          <p class="hero-trust">
+            Ingen nye systemer å lære. Ingen store investeringer. Bare mer ut av det du allerede betaler for.
+          </p>
         </div>
 
         <div class="hero-visual" data-reveal aria-hidden="true">
@@ -154,11 +190,13 @@
             <circle cx="230" cy="230" r="178" class="circuit-ring circuit-ring--teal" />
             <path class="circuit-path circuit-path--amber" d="M70 230 H150 L175 205 H230 L255 230 H330" />
             <path class="circuit-path circuit-path--teal" d="M390 230 H310 L285 255 H230 L205 230 H130" />
+
             <g class="circuit-node circuit-node--amber">
               <circle cx="150" cy="230" r="6" />
               <circle cx="230" cy="180" r="6" />
               <circle cx="330" cy="230" r="6" />
             </g>
+
             <g class="circuit-node circuit-node--teal">
               <circle cx="310" cy="230" r="6" />
               <circle cx="230" cy="280" r="6" />
@@ -178,7 +216,9 @@
 
     <!-- ============ TIDSTYVER MARQUEE ============ -->
     <section class="thieves" aria-label="Eksempler på tidkrevende, repetitive oppgaver">
+
       <p class="thieves-label">Kjenner du igjen noe av dette?</p>
+
       <div class="marquee">
         <div class="marquee-track">
           <span class="thief-chip">Kopierer tall mellom Excel-ark</span>
@@ -187,6 +227,7 @@
           <span class="thief-chip">Venter på godkjenninger i innboksen</span>
           <span class="thief-chip">Registrerer samme data to steder</span>
           <span class="thief-chip">Svarer på de samme kundespørsmålene</span>
+
           <span class="thief-chip" aria-hidden="true">Kopierer tall mellom Excel-ark</span>
           <span class="thief-chip" aria-hidden="true">Sender samme e-post hver fredag</span>
           <span class="thief-chip" aria-hidden="true">Lager rapporter manuelt hver måned</span>
@@ -200,20 +241,28 @@
     <!-- ============ VERDIFORSLAG: M365 ============ -->
     <section id="verdiforslag" class="section">
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
+
         <div class="section-head" data-reveal>
           <p class="eyebrow">Verktøyet du allerede har</p>
           <h2 class="section-title">Du betaler sannsynligvis for løsningen allerede</h2>
+
           <p class="section-sub">
             De fleste norske bedrifter har Microsoft 365-lisenser – og hos mange ligger Copilot og Power Automate nesten ubrukt. Før vi snakker om nye systemer, finner vi ut hvor mye av det du allerede har som kan jobbe for deg.
           </p>
         </div>
 
         <div class="value-grid" data-reveal>
+
           <article class="value-card">
             <div class="value-icon value-icon--amber">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
             </div>
+
             <h3 class="value-title">Microsoft Copilot</h3>
+
             <p class="value-text">
               Copilot kan skrive førsteutkast, oppsummere lange tråder, og lage møtenotater – men bare hvis det settes opp riktig og brukes der det faktisk sparer tid. Vi viser teamet ditt hvor det gir mest igjen, i Word, Outlook og Teams.
             </p>
@@ -221,33 +270,45 @@
 
           <article class="value-card">
             <div class="value-icon value-icon--teal">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h5l2-3h4l2 3h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="9" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h5l2-3h4l2 3h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="5" cy="12" r="1.8" fill="currentColor"/>
+                <circle cx="12" cy="9" r="1.8" fill="currentColor"/>
+                <circle cx="19" cy="12" r="1.8" fill="currentColor"/>
+              </svg>
             </div>
+
             <h3 class="value-title">Power Automate</h3>
+
             <p class="value-text">
               Power Automate kobler sammen appene du allerede bruker – Excel, SharePoint, Outlook, Teams – og flytter data mellom dem automatisk. Vi bygger flytene som fjerner manuelle steg, uten at det krever en utviklerstab.
             </p>
           </article>
+
         </div>
 
         <p class="usp-banner">
           <strong>Vårt poeng er enkelt:</strong> vi starter alltid med å se hva som finnes i lisensene du allerede har, før vi foreslår noe nytt og dyrt.
         </p>
+
       </div>
     </section>
 
     <!-- ============ TJENESTER ============ -->
     <section id="tjenester" class="section section--alt">
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
+
         <div class="section-head" data-reveal>
           <p class="eyebrow">Tjenester</p>
           <h2 class="section-title">Tre måter vi kan hjelpe</h2>
+
           <p class="section-sub">
             Fra en enkel samtale om hvor tiden forsvinner, til en ferdig automatisering teamet ditt kan bruke selv.
           </p>
         </div>
 
         <div class="services-grid" data-reveal>
+
           <article class="service-card">
             <span class="service-tag">Rådgivning</span>
             <h3 class="service-title">Kartlegging og rådgivning</h3>
@@ -271,6 +332,7 @@
               En automatisering er bare verdt noe hvis folk faktisk bruker den. Vi lærer opp de ansatte som skal eie løsningen, slik at den lever videre lenge etter at vi er ferdige.
             </p>
           </article>
+
         </div>
       </div>
     </section>
@@ -278,28 +340,40 @@
     <!-- ============ SLIK FUNGERER DET ============ -->
     <section id="slik-fungerer-det" class="section">
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
+
         <div class="section-head" data-reveal>
           <p class="eyebrow">Prosessen</p>
           <h2 class="section-title">Slik fungerer det</h2>
         </div>
 
         <ol class="process-list" data-reveal>
+
           <li class="process-step">
             <span class="process-num">01</span>
             <h3 class="process-title">Vi snakker</h3>
-            <p class="process-text">En kort, uforpliktende samtale om hvordan dere jobber i dag, og hvor det kjennes tyngst.</p>
+            <p class="process-text">
+              En kort, uforpliktende samtale om hvordan dere jobber i dag, og hvor det kjennes tyngst.
+            </p>
           </li>
+
           <li class="process-step">
             <span class="process-num">02</span>
             <h3 class="process-title">Vi kartlegger</h3>
-            <p class="process-text">Vi identifiserer hvilke oppgaver som stjeler mest tid, og hvor mye av Microsoft 365-lisensen som allerede kan løse det.</p>
+            <p class="process-text">
+              Vi identifiserer hvilke oppgaver som stjeler mest tid, og hvor mye av Microsoft 365-lisensen som allerede kan løse det.
+            </p>
           </li>
+
           <li class="process-step">
             <span class="process-num">03</span>
             <h3 class="process-title">Vi automatiserer</h3>
-            <p class="process-text">Vi bygger løsningen, tester den på ekte prosesser, og lærer opp teamet ditt til å bruke og forvalte den.</p>
+            <p class="process-text">
+              Vi bygger løsningen, tester den på ekte prosesser, og lærer opp teamet ditt til å bruke og forvalte den.
+            </p>
           </li>
+
         </ol>
+
       </div>
     </section>
 
@@ -311,9 +385,11 @@
           <div class="contact-intro" data-reveal>
             <p class="eyebrow eyebrow--light">Pristilbud</p>
             <h2 class="contact-title">Fortell oss hva som stjeler tiden din</h2>
+
             <p class="contact-sub">
               Beskriv prosessen under – stort eller smått. Vi svarer med en uforpliktende vurdering av hva som kan automatiseres, og et konkret pristilbud.
             </p>
+
             <ul class="contact-points">
               <li>Svar innen 1–2 virkedager</li>
               <li>Ingen kostnad for første vurdering</li>
@@ -321,30 +397,57 @@
             </ul>
           </div>
 
-          <form id="contact-form" class="contact-form" data-reveal action="https://formspree.io/f/mdegyrgp" method="POST" novalidate>
+          <form
+            id="contact-form"
+            class="contact-form"
+            data-reveal
+            action="https://formspree.io/f/mdegyrgp"
+            method="POST"
+            novalidate
+          >
+
+            <!-- Honeypot mot spam. Skal være tomt for vanlige brukere. -->
+            <input
+              type="text"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+              style="display:none"
+            />
+
             <div class="form-row">
-              <label for="navn">Navn <span aria-hidden="true">*</span></label>
+              <label for="navn">
+                Navn <span aria-hidden="true">*</span>
+              </label>
               <input type="text" id="navn" name="navn" autocomplete="name" required />
             </div>
 
             <div class="form-row">
-              <label for="bedrift">Bedrift <span aria-hidden="true">*</span></label>
+              <label for="bedrift">
+                Bedrift <span aria-hidden="true">*</span>
+              </label>
               <input type="text" id="bedrift" name="bedrift" autocomplete="organization" required />
             </div>
 
             <div class="form-row form-row--split">
+
               <div>
-                <label for="epost">E-post <span aria-hidden="true">*</span></label>
+                <label for="epost">
+                  E-post <span aria-hidden="true">*</span>
+                </label>
                 <input type="email" id="epost" name="epost" autocomplete="email" required />
               </div>
+
               <div>
                 <label for="telefon">Telefon</label>
                 <input type="tel" id="telefon" name="telefon" autocomplete="tel" />
               </div>
+
             </div>
 
             <div class="form-row">
               <label for="ansatte">Antall ansatte</label>
+
               <select id="ansatte" name="ansatte">
                 <option value="">Velg …</option>
                 <option value="1-5">1–5</option>
@@ -355,8 +458,17 @@
             </div>
 
             <div class="form-row">
-              <label for="prosess">Beskriv prosessen du vil automatisere <span aria-hidden="true">*</span></label>
-              <textarea id="prosess" name="prosess" rows="4" required placeholder="F.eks: Hver uke kopierer vi tall fra fakturasystemet inn i et Excel-ark for rapportering …"></textarea>
+              <label for="prosess">
+                Beskriv prosessen du vil automatisere <span aria-hidden="true">*</span>
+              </label>
+
+              <textarea
+                id="prosess"
+                name="prosess"
+                rows="4"
+                required
+                placeholder="F.eks: Hver uke kopierer vi tall fra fakturasystemet inn i et Excel-ark for rapportering …"
+              ></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">
@@ -364,7 +476,11 @@
             </button>
 
             <p class="form-status" role="status" aria-live="polite"></p>
-            <p class="form-privacy">Vi bruker informasjonen kun til å svare på forespørselen din. Ingen spam.</p>
+
+            <p class="form-privacy">
+              Vi bruker informasjonen kun til å svare på forespørselen din. Ingen spam.
+            </p>
+
           </form>
 
         </div>
@@ -376,9 +492,17 @@
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
+
       <div class="footer-grid">
+
         <div class="footer-brand">
-          <img src="assets/logo-footer.png" alt="Automator.no – Smarte AI-agenter og dataautomatisering for næringslivet" width="240" height="207" class="footer-logo" />
+          <img
+            src="assets/logo-footer.png"
+            alt="Automator.no – Smarte AI-agenter og dataautomatisering for næringslivet"
+            width="240"
+            height="207"
+            class="footer-logo"
+          />
         </div>
 
         <nav class="footer-nav" aria-label="Footer-navigasjon">
@@ -395,20 +519,33 @@
           <a href="tel:+4741762300">+47 41 76 23 00</a>
           <p>Norge</p>
         </div>
+
       </div>
 
       <div class="footer-bottom">
         <p>© <span id="year"></span> Automator.no. Alle rettigheter reservert.</p>
         <a href="#">Personvern</a>
       </div>
+
     </div>
   </footer>
 
   <!-- Bekreftelse etter vellykket innsending -->
-  <dialog id="contact-confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-text">
-    <span class="confirmation-icon" aria-hidden="true">&#10003;</span>
-    <h2 id="confirmation-title">Takk for forespørselen!</h2>
-    <p id="confirmation-text">Vi har mottatt forespørselen din og svarer deg innen 1–2 virkedager.</p>
+  <dialog
+    id="contact-confirmation"
+    aria-labelledby="confirmation-title"
+    aria-describedby="confirmation-text"
+  >
+    <span class="confirmation-icon" aria-hidden="true">✓</span>
+
+    <h2 id="confirmation-title">
+      Takk for forespørselen!
+    </h2>
+
+    <p id="confirmation-text">
+      Vi har mottatt forespørselen din og svarer deg innen 1–2 virkedager.
+    </p>
+
     <form method="dialog" class="confirmation-actions">
       <button type="submit" class="btn btn-primary" autofocus>OK</button>
     </form>
@@ -422,29 +559,44 @@
       const button = form.querySelector('button[type="submit"]');
       const label = button.querySelector('.btn-label');
       const originalLabel = label.textContent;
+
       let pending = false;
 
-      if (typeof dialog.showModal !== 'function' || typeof window.fetch !== 'function') return;
+      if (
+        typeof dialog.showModal !== 'function' ||
+        typeof window.fetch !== 'function'
+      ) {
+        return;
+      }
 
       // Handle only this form, before the existing script can submit it again.
       document.addEventListener('submit', async (event) => {
         if (event.target !== form) return;
+
         event.preventDefault();
         event.stopImmediatePropagation();
+
         if (pending) return;
+
         status.textContent = '';
+
         if (!form.reportValidity()) return;
 
         pending = true;
         button.disabled = true;
         label.textContent = 'Sender …';
+
         let sent = false;
+
         try {
           const response = await fetch(form.action, {
             method: 'POST',
             body: new FormData(form),
-            headers: { Accept: 'application/json' }
+            headers: {
+              Accept: 'application/json'
+            }
           });
+
           sent = response.ok;
         } catch {
           // Keep the form values so the visitor can retry.
@@ -455,19 +607,28 @@
         }
 
         if (!sent) {
-          status.textContent = 'Vi fikk ikke bekreftet innsendingen. Prøv igjen, eller kontakt oss på post@automator.no.';
+          status.textContent =
+            'Vi fikk ikke bekreftet innsendingen. Prøv igjen, eller kontakt oss på post@automator.no.';
           return;
         }
+
         form.reset();
         dialog.showModal();
+
       }, true);
 
       // Keep the confirmation open until the visitor presses OK.
-      dialog.addEventListener('cancel', (event) => event.preventDefault());
-      dialog.addEventListener('close', () => button.focus());
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+      });
+
+      dialog.addEventListener('close', () => {
+        button.focus();
+      });
     })();
   </script>
 
   <script src="js/script.js"></script>
+
 </body>
 </html>

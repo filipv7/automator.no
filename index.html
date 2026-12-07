@@ -1,12 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nb">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Automator.no – AI og automatisering for norske bedrifter med Microsoft 365</title>
-  <meta name="description" content="Automator hjelper norske SMB-bedrifter å fjerne repetitivt arbeid med Microsoft Copilot, Power Automate og skreddersydd AI-automatisering. Få et uforpliktende pristilbud." />
+  <meta name="description" content="Automator hjelper norske små og mellomstore bedrifter å fjerne repetitivt arbeid med Microsoft 365, Power Automate og Copilot. Beskriv én prosess og få en uforpliktende første vurdering." />
   <meta name="keywords" content="automatisering, AI-agenter, Microsoft 365, Microsoft Copilot, Power Automate, prosessautomatisering, norske bedrifter, SMB" />
   <meta name="author" content="Automator.no" />
+  <meta name="theme-color" content="#155846" />
   <link rel="canonical" href="https://automator.no/" />
 
   <!-- Open Graph -->
@@ -32,10 +33,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind utilities, precompiled with the Tailwind CLI (see README) -->
-  <link rel="stylesheet" href="css/tailwind.css" />
-  <link rel="stylesheet" href="css/style.css" />
-
   <!-- Structured data -->
   <script type="application/ld+json">
   {
@@ -44,410 +41,550 @@
     "name": "Automator.no",
     "url": "https://automator.no/",
     "image": "https://automator.no/assets/logo-footer.png",
-    "description": "Automator hjelper norske SMB-bedrifter å fjerne repetitivt arbeid med Microsoft Copilot, Power Automate og skreddersydd AI-automatisering.",
+    "description": "Automator hjelper norske små og mellomstore bedrifter å fjerne repetitivt arbeid med Microsoft 365, Power Automate og Copilot.",
+    "email": "post@automator.no",
+    "telephone": "+4741762300",
     "areaServed": "NO",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "NO"
-    },
+    "address": { "@type": "PostalAddress", "addressCountry": "NO" },
     "knowsAbout": ["Microsoft 365", "Microsoft Copilot", "Power Automate", "Prosessautomatisering", "Kunstig intelligens"]
   }
   </script>
 
+  <script>document.documentElement.classList.add('js');</script>
+
   <style>
-    #contact-confirmation {
-      box-sizing: border-box;
-      width: min(28rem, calc(100% - 2rem));
-      max-height: calc(100% - 2rem);
-      overflow: auto;
-      margin: auto;
-      padding: clamp(1.25rem, 5vw, 2rem);
-      border: 1px solid #dce8e3;
-      border-radius: 1.25rem;
-      background: #fff;
-      color: #172521;
-      box-shadow: 0 1.25rem 4rem #10292240;
+    :root {
+      --bg: #f6f4ee; --ink: #172521; --muted: #4b5f58;
+      --green: #155846; --green-d: #0f4435; --green-l: #1f7a61;
+      --mint: #e2f3ec; --line: #dce8e3;
+      --amber: #e3a52c; --amber-ink: #8a4f06; --night: #102922;
+      --font-d: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-b: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--font-b); -webkit-font-smoothing: antialiased; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3 { font-family: var(--font-d); line-height: 1.12; letter-spacing: -.02em; margin: 0; }
+    p, ul, ol { margin: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--green-l); outline-offset: 3px; border-radius: .4rem; }
+    .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .75rem 1rem; border-radius: .5rem; background: var(--green); color: #fff; }
+    .skip:focus { top: 1rem; }
+    .eyebrow { font: 600 .8125rem/1 var(--font-d); letter-spacing: .12em; text-transform: uppercase; color: var(--amber-ink); }
+
+    /* Knapper */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .75rem 1.5rem; border: 2px solid transparent; border-radius: 999px; font: 600 1rem/1 var(--font-d); text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-d); }
+    .btn .arr { transition: transform .2s; }
+    .btn:hover .arr { transform: translateX(4px); }
+    .btn-ghost { border-color: var(--green); color: var(--green); background: transparent; }
+    .btn-ghost:hover { background: var(--mint); }
+    .btn-sm { min-height: 2.5rem; padding: .5rem 1.1rem; font-size: .95rem; }
+    .btn-block { width: 100%; }
+    .btn[disabled] { opacity: .7; cursor: progress; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 50; background: #f6f4eee6; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+    .site-header.scrolled { border-bottom-color: var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding-block: .75rem; }
+    .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; font: 600 1.2rem/1 var(--font-d); }
+    .brand img { height: 2.25rem; width: auto; }
+    .brand b { color: var(--amber-ink); font-weight: 600; }
+    .nav-links { display: none; align-items: center; gap: 2rem; }
+    .nav-links a:not(.btn) { text-decoration: none; font-weight: 500; }
+    .nav-links a:not(.btn):hover { color: var(--green); }
+    .burger { display: grid; gap: .3rem; width: 2.75rem; height: 2.75rem; padding: .75rem .6rem; margin-right: -.6rem; border: 0; background: none; cursor: pointer; align-content: center; }
+    .burger span { display: block; height: 2px; border-radius: 2px; background: var(--ink); }
+    .mobile-menu { display: grid; padding: .25rem 0 1rem; }
+    .mobile-menu[hidden] { display: none; }
+    .mobile-menu a { padding: .9rem .25rem; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; }
+    .mobile-menu a.cta { margin-top: .75rem; border: 0; border-radius: 999px; background: var(--green); color: #fff; text-align: center; font-family: var(--font-d); font-weight: 600; }
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+      .burger, .mobile-menu { display: none !important; }
     }
 
-    #contact-confirmation::backdrop {
-      background: #10292299;
-    }
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(3rem, 7vw, 5rem); background: radial-gradient(60rem 28rem at 50% -8%, #dff1e8 0, transparent 70%); }
+    .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .7; background-image: radial-gradient(#c3d8cf 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(#000, transparent 65%); mask-image: linear-gradient(#000, transparent 65%); }
+    .hero .wrap { position: relative; }
+    .hero-copy { max-width: 46rem; margin-inline: auto; text-align: center; }
+    .hero h1 { margin-top: 1.1rem; font-size: clamp(2.5rem, 7vw, 4.5rem); }
+    .hero h1 em { font-style: normal; color: var(--green); background: linear-gradient(transparent 64%, #f4d58d 64%); }
+    .hero-sub { margin: 1.4rem auto 0; max-width: 38rem; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
+    .hero-note { margin-top: 1.1rem; font-size: .95rem; color: var(--muted); }
+    .float { display: none; position: absolute; padding: .5rem .95rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; box-shadow: 0 .6rem 1.5rem -.8rem #10292255; font: 600 .9rem var(--font-d); color: var(--green); animation: bob 6s ease-in-out infinite; }
+    .float.f1 { left: 1%; top: 6%; } .float.f2 { right: 3%; top: 2%; animation-delay: -1.5s; }
+    .float.f3 { left: 6%; top: 38%; animation-delay: -3s; } .float.f4 { right: 1%; top: 34%; animation-delay: -4.5s; }
+    .float.f5 { left: 17%; top: -1%; animation-delay: -2s; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+    @media (min-width: 1100px) { .float { display: block; } }
 
-    #contact-confirmation .confirmation-icon {
-      display: grid;
-      place-items: center;
-      width: 2.75rem;
-      height: 2.75rem;
-      margin-bottom: .875rem;
-      border-radius: 50%;
-      background: #e2f3ec;
-      color: #155846;
-      font-size: 1.4rem;
-      font-weight: 700;
+    /* Hoveddemo */
+    .demo { position: relative; max-width: 68rem; margin: clamp(2.5rem, 6vw, 4rem) auto 0; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: 1.5rem; background: #fff; box-shadow: 0 1.75rem 4rem -1.75rem #10292240; }
+    .demo-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+    .tabs { display: flex; gap: .25rem; max-width: 100%; padding: .25rem; overflow-x: auto; border-radius: 999px; background: var(--mint); }
+    .tab { flex: none; min-height: 2.75rem; padding: .5rem 1rem; border: 0; border-radius: 999px; background: transparent; color: var(--green); font: 600 .95rem/1.1 var(--font-d); cursor: pointer; transition: background .2s, color .2s; }
+    .tab:hover { background: #cfe9df; }
+    .tab[aria-selected="true"] { background: var(--green); color: #fff; }
+    .demo-tools { display: flex; align-items: center; gap: .6rem; font-size: .85rem; color: var(--muted); }
+    .badge { padding: .3rem .7rem; border: 1px dashed #9db5ab; border-radius: 999px; }
+    .pp { min-height: 2.5rem; padding: .4rem .9rem; border: 1px solid #9db5ab; border-radius: 999px; background: #fff; color: var(--ink); font: 600 .85rem var(--font-d); cursor: pointer; }
+    .pp:hover { background: var(--mint); }
+    .stage { display: grid; grid-template-columns: 1fr; margin-top: 1.5rem; }
+    @media (min-width: 860px) { .stage { grid-template-columns: 1fr 5rem 1fr 5rem 1fr; } }
+    .node { position: relative; display: flex; flex-direction: column; gap: .65rem; padding: 1rem 1.1rem 1.15rem; border: 1px solid var(--line); border-radius: 1rem; background: #fbfdfc; transition: opacity .4s, transform .4s, border-color .4s, box-shadow .4s; }
+    .js .node { opacity: .5; transform: scale(.97); }
+    .js .node.active, .js .node.done { opacity: 1; transform: none; }
+    .node.active { border-color: var(--green-l); box-shadow: 0 0 0 4px #1f7a6124, 0 .75rem 2rem -1rem #10292255; }
+    .node h3 { font-size: 1.1rem; }
+    .node-top { display: flex; align-items: center; gap: .6rem; }
+    .app { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: .55rem; color: #fff; font: 700 .78rem var(--font-d); }
+    .app-forms { background: #2b7a5e; } .app-teams { background: #5b5fc7; } .app-sp { background: #0f7b8a; }
+    .app-xl { background: #1d6f42; } .app-pa { background: #8a4f06; } .app-ol { background: #1f6fb2; }
+    .app-name { font-size: .9rem; font-weight: 600; color: var(--muted); }
+    .stat { margin-left: auto; padding: .25rem .65rem; border-radius: 999px; background: var(--mint); color: var(--green); font: 600 .75rem var(--font-d); transition: opacity .4s, transform .4s; }
+    .js .stat { opacity: 0; transform: scale(.8); }
+    .js .node.done .stat { opacity: 1; transform: none; }
+    .node ul { display: grid; gap: .3rem; padding: 0; list-style: none; font-size: .95rem; color: var(--muted); }
+    .js .node li { opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+    .js .node li.in { opacity: 1; transform: none; }
+    .fake-btns { display: flex; gap: .5rem; padding-top: .25rem; }
+    .fake-btn { padding: .45rem .9rem; border-radius: .6rem; background: var(--green); color: #fff; font: 600 .85rem var(--font-d); transition: transform .15s, background .3s; }
+    .fake-btn.alt { border: 1px solid #9db5ab; background: #fff; color: var(--muted); }
+    .fake-btn.pressed { transform: scale(.92); background: var(--green-l); }
+    .conn { position: relative; width: 1.5rem; height: 3.25rem; justify-self: center; }
+    .rail, .rail-fill { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; }
+    .rail { background: repeating-linear-gradient(180deg, #b9cdc5 0 6px, transparent 6px 12px); }
+    .rail-fill { background: var(--green-l); transform: scaleY(0); transform-origin: top; transition: transform .9s ease-in-out; }
+    .conn.on .rail-fill { transform: scaleY(1); }
+    .packet { position: absolute; top: 0; left: 50%; width: .875rem; height: .875rem; margin-left: -.4375rem; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px #e3a52c40; opacity: 0; }
+    .conn.go .packet { animation: travelY .9s ease-in-out forwards; }
+    @keyframes travelY { 0% { top: 0; opacity: 0; } 12%, 88% { opacity: 1; } 100% { top: calc(100% - .875rem); opacity: 0; } }
+    @keyframes travelX { 0% { left: 0; opacity: 0; } 12%, 88% { opacity: 1; } 100% { left: calc(100% - .875rem); opacity: 0; } }
+    @media (min-width: 860px) {
+      .conn { width: auto; height: 1.5rem; align-self: center; }
+      .rail, .rail-fill { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 2px; margin: -1px 0 0; }
+      .rail { background: repeating-linear-gradient(90deg, #b9cdc5 0 6px, transparent 6px 12px); }
+      .rail-fill { transform: scaleX(0); transform-origin: left; }
+      .conn.on .rail-fill { transform: scaleX(1); }
+      .packet { top: 50%; left: 0; margin: -.4375rem 0 0; }
+      .conn.go .packet { animation-name: travelX; }
     }
+    .demo-foot { display: grid; gap: 1rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+    @media (min-width: 860px) { .demo-foot { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .compare { display: grid; gap: .5rem; font-size: .95rem; color: var(--muted); }
+    .compare b { font-family: var(--font-d); }
+    .compare .now b { color: var(--amber-ink); } .compare .then b { color: var(--green); }
+    .result { display: flex; align-items: center; gap: .7rem; padding: .9rem 1rem; border-radius: .9rem; background: var(--mint); color: var(--green-d); font-weight: 500; transition: opacity .5s; }
+    .result svg { flex: none; width: 1.5rem; height: 1.5rem; }
+    .js .result { opacity: .35; }
+    .js .result.in { opacity: 1; }
+    .demo-note { margin-top: .9rem; font-size: .85rem; color: var(--muted); }
 
-    #contact-confirmation h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
+    /* Seksjoner */
+    .section { padding: clamp(4rem, 9vw, 7rem) 0; }
+    .section--mint { background: var(--mint); }
+    .section-head { max-width: 42rem; }
+    .section-title { margin-top: .8rem; font-size: clamp(1.9rem, 4.5vw, 3rem); }
+    .section-sub { margin-top: 1rem; color: var(--muted); font-size: 1.125rem; }
+    .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+    .js [data-reveal].in { opacity: 1; transform: none; }
 
-    #contact-confirmation p {
-      margin-top: .5rem;
-      line-height: 1.5;
-    }
+    /* Oppgaver som kan flyttes over */
+    .tasks { display: grid; gap: .9rem; margin-top: 2.5rem; padding: 0; list-style: none; }
+    @media (min-width: 800px) { .tasks { grid-template-columns: 1fr 1fr; } }
+    .task { display: grid; gap: .45rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: #fff; }
+    .task-old { justify-self: start; font-weight: 500; background: linear-gradient(var(--amber-ink), var(--amber-ink)) no-repeat 0 58% / 100% 2px; color: var(--muted); }
+    .task-new { display: flex; align-items: flex-start; gap: .6rem; color: var(--green); font-weight: 500; }
+    .task-new svg { flex: none; width: 1.35rem; height: 1.35rem; margin-top: .15rem; }
+    .js .task-old { background-size: 0 2px; color: var(--ink); transition: background-size .5s ease, color .5s; transition-delay: calc(var(--i, 0) * 140ms); }
+    .js .task-new { opacity: 0; transform: translateX(-10px); transition: opacity .5s, transform .5s; transition-delay: calc(var(--i, 0) * 140ms + 350ms); }
+    .js .task.in .task-old { background-size: 100% 2px; color: var(--muted); }
+    .js .task.in .task-new { opacity: 1; transform: none; }
 
-    #contact-confirmation .confirmation-actions {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 1.25rem;
-    }
+    /* Tjenester */
+    .cards { display: grid; gap: 1.1rem; margin-top: 2.5rem; }
+    @media (min-width: 860px) { .cards--3 { grid-template-columns: repeat(3, 1fr); } .cards--2 { grid-template-columns: 1fr 1fr; } }
+    .card { padding: 1.6rem; border: 1px solid var(--line); border-radius: 1.25rem; background: #fff; transition: transform .25s, box-shadow .25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 1.25rem 2.5rem -1.5rem #10292255; }
+    .card .ico { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; margin-bottom: 1.1rem; border-radius: .85rem; background: var(--mint); color: var(--green); }
+    .card .ico svg { width: 1.6rem; height: 1.6rem; }
+    .card .tag { font: 600 .75rem/1 var(--font-d); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-ink); }
+    .card h3 { margin: .5rem 0 .6rem; font-size: 1.35rem; }
+    .card p { color: var(--muted); }
+    .card--featured { background: var(--green); border-color: var(--green); }
+    .card--featured .ico { background: #ffffff1f; color: #fff; }
+    .card--featured .tag { color: #f3c969; }
+    .card--featured h3 { color: #fff; }
+    .card--featured p { color: #e3f1eb; }
+    .note { margin-top: 1.5rem; padding: 1.1rem 1.25rem; border-left: 4px solid var(--amber); border-radius: .25rem .9rem .9rem .25rem; background: #fff; }
 
-    #contact-confirmation button {
-      min-width: 5rem;
-      min-height: 2.75rem;
-    }
+    /* Slik fungerer det */
+    .process-grid { display: grid; gap: 2.5rem; }
+    @media (min-width: 900px) { .process-grid { grid-template-columns: 5fr 7fr; gap: 4rem; } .process-head { position: sticky; top: 7rem; align-self: start; } }
+    .steps { position: relative; display: grid; gap: 2.75rem; padding: 0 0 0 3.5rem; list-style: none; }
+    .steps::before, .steps::after { content: ""; position: absolute; left: 1.1rem; top: .5rem; bottom: .5rem; width: 2px; margin-left: -1px; }
+    .steps::before { background: var(--line); }
+    .steps::after { background: var(--green); transform-origin: top; transform: scaleY(var(--p, 1)); }
+    .step { position: relative; }
+    .step-num { position: absolute; left: -3.5rem; top: -.1rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 2px solid var(--green); border-radius: 50%; background: var(--green); color: #fff; font: 600 .85rem var(--font-d); transition: background .4s, color .4s, border-color .4s; }
+    .js .step:not(.on) .step-num { background: #fff; border-color: var(--line); color: var(--muted); }
+    .step h3 { font-size: 1.35rem; }
+    .step p { margin-top: .4rem; color: var(--muted); }
 
-    #contact-confirmation button:focus-visible {
-      outline: 2px solid #155846;
-      outline-offset: 4px;
+    /* Kontakt */
+    .contact-grid { display: grid; gap: 2.5rem; }
+    @media (min-width: 900px) { .contact-grid { grid-template-columns: 5fr 6fr; gap: 4rem; align-items: start; } }
+    .contact-title { margin-top: .8rem; font-size: clamp(1.9rem, 4.5vw, 2.9rem); }
+    .contact-sub { margin-top: 1rem; color: var(--muted); font-size: 1.125rem; }
+    .points { display: grid; gap: .6rem; margin-top: 1.5rem; padding: 0; list-style: none; font-weight: 500; }
+    .points li { display: flex; gap: .6rem; }
+    .points li::before { content: "✓"; color: var(--green); font-weight: 700; }
+    .contact-form { display: grid; gap: 1rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #b9d3c8; border-radius: 1.5rem; background: #fff; box-shadow: 0 1.5rem 3rem -2rem #10292255; }
+    .examples { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .9rem; color: var(--muted); }
+    .chip { min-height: 2.5rem; padding: .35rem .9rem; border: 1px solid #9db5ab; border-radius: 999px; background: #fff; color: var(--green); font: 600 .85rem var(--font-d); cursor: pointer; }
+    .chip:hover { background: var(--mint); }
+    .form-row label { display: block; margin-bottom: .35rem; font-size: .95rem; font-weight: 600; }
+    .form-row--split { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .form-row--split { grid-template-columns: 1fr 1fr; } }
+    .contact-form input, .contact-form select, .contact-form textarea { width: 100%; min-height: 3rem; padding: .7rem .9rem; border: 1.5px solid #6f8b80; border-radius: .75rem; background: #fff; color: var(--ink); font: inherit; }
+    .contact-form textarea { resize: vertical; }
+    .contact-form :user-invalid { border-color: #b3261e; }
+    .form-status { min-height: 1.5rem; color: #b3261e; font-weight: 500; }
+    .form-privacy { font-size: .85rem; color: var(--muted); }
+
+    /* Footer */
+    .site-footer { padding: 3.5rem 0 1.5rem; background: var(--night); color: #d6e6df; }
+    .footer-grid { display: grid; gap: 2rem; }
+    @media (min-width: 800px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+    .footer-logo { width: 9rem; height: auto; padding: .6rem; border-radius: 1rem; background: #fff; }
+    .footer-grid h2 { margin-bottom: .6rem; font-size: 1rem; color: #fff; }
+    .footer-grid nav, .footer-contact { display: grid; gap: .35rem; align-content: start; }
+    .footer-grid a { text-decoration: none; }
+    .footer-grid a:hover, .footer-bottom a:hover { text-decoration: underline; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid #ffffff26; font-size: .9rem; }
+
+    /* Takk-vindu (uendret fra forrige side) */
+    #contact-confirmation { box-sizing: border-box; width: min(28rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; margin: auto; padding: clamp(1.25rem, 5vw, 2rem); border: 1px solid #dce8e3; border-radius: 1.25rem; background: #fff; color: #172521; box-shadow: 0 1.25rem 4rem #10292240; }
+    #contact-confirmation::backdrop { background: #10292299; }
+    #contact-confirmation .confirmation-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: .875rem; border-radius: 50%; background: #e2f3ec; color: #155846; font-size: 1.4rem; font-weight: 700; }
+    #contact-confirmation h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+    #contact-confirmation p { margin-top: .5rem; line-height: 1.5; }
+    #contact-confirmation .confirmation-actions { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+    #contact-confirmation button { min-width: 5rem; min-height: 2.75rem; }
+    #contact-confirmation button:focus-visible { outline: 2px solid #155846; outline-offset: 4px; }
+
+    /* Redusert bevegelse: ingen animasjon, alt vises i ferdig tilstand */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .js [data-reveal], .js .node, .js .node li, .js .stat, .js .result, .js .task-new { opacity: 1; transform: none; }
+      .js .task-old { background-size: 100% 2px; color: var(--muted); }
+      .packet { display: none; }
     }
   </style>
 </head>
 
-<body class="bg-bg text-ink font-body antialiased">
+<body>
+  <a href="#hovedinnhold" class="skip">Hopp til hovedinnhold</a>
 
-  <a href="#hovedinnhold" class="skip-link">Hopp til hovedinnhold</a>
-
-  <!-- ============ HEADER / NAV ============ -->
+  <!-- ============ HEADER ============ -->
   <header class="site-header" id="site-header">
-    <div class="mx-auto max-w-7xl px-6 lg:px-8">
-      <nav class="flex items-center justify-between py-4" aria-label="Hovednavigasjon">
-
-        <a href="#hero" class="flex items-center gap-3 group">
-          <img src="assets/icon-nav.png" alt="Automator.no logo" class="h-9 w-auto" width="62" height="44" />
-          <span class="font-display font-semibold text-lg sm:text-xl tracking-tight text-ink">
-            Automator<span class="text-bronze">.no</span>
-          </span>
+    <div class="wrap">
+      <nav class="nav" aria-label="Hovednavigasjon">
+        <a href="#hero" class="brand">
+          <img src="assets/icon-nav.png" alt="" width="62" height="44" />
+          <span>Automator<b>.no</b></span>
         </a>
-
-        <div class="hidden lg:flex items-center gap-9">
-          <a href="#verdiforslag" class="nav-link">Microsoft 365</a>
-          <a href="#tjenester" class="nav-link">Tjenester</a>
-          <a href="#slik-fungerer-det" class="nav-link">Slik fungerer det</a>
-          <a href="#kontakt" class="btn btn-primary btn-sm">Få et pristilbud</a>
+        <div class="nav-links">
+          <a href="#demo">Eksempel</a>
+          <a href="#tjenester">Tjenester</a>
+          <a href="#verdiforslag">Microsoft 365</a>
+          <a href="#slik-fungerer-det">Slik fungerer det</a>
+          <a href="#kontakt" class="btn btn-primary btn-sm">Få en første vurdering</a>
         </div>
-
-        <button id="nav-toggle" class="lg:hidden flex flex-col gap-1.5 p-2 -mr-2" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åpne meny">
-          <span class="block w-6 h-0.5 bg-ink rounded-full transition"></span>
-          <span class="block w-6 h-0.5 bg-ink rounded-full transition"></span>
-          <span class="block w-6 h-0.5 bg-ink rounded-full transition"></span>
+        <button id="nav-toggle" class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åpne meny">
+          <span></span><span></span><span></span>
         </button>
-
       </nav>
-
-      <div id="mobile-menu" class="mobile-menu">
-        <a href="#verdiforslag" class="mobile-link">Microsoft 365</a>
-        <a href="#tjenester" class="mobile-link">Tjenester</a>
-        <a href="#slik-fungerer-det" class="mobile-link">Slik fungerer det</a>
-        <a href="#kontakt" class="mobile-link mobile-link--cta">Få et pristilbud</a>
+      <div id="mobile-menu" class="mobile-menu" hidden>
+        <a href="#demo">Eksempel</a>
+        <a href="#tjenester">Tjenester</a>
+        <a href="#verdiforslag">Microsoft 365</a>
+        <a href="#slik-fungerer-det">Slik fungerer det</a>
+        <a href="#kontakt" class="cta">Få en første vurdering</a>
       </div>
     </div>
   </header>
 
   <main id="hovedinnhold">
 
-    <!-- ============ HERO ============ -->
+    <!-- ============ HERO + HOVEDDEMO ============ -->
     <section id="hero" class="hero">
-      <div class="mx-auto max-w-7xl px-6 lg:px-8 hero-grid">
+      <span class="float f1" aria-hidden="true">Outlook</span>
+      <span class="float f2" aria-hidden="true">Excel</span>
+      <span class="float f3" aria-hidden="true">Teams</span>
+      <span class="float f4" aria-hidden="true">Copilot</span>
+      <span class="float f5" aria-hidden="true">Power Automate</span>
 
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow">M365 + AI for norske SMB-er</p>
-
-          <h1 class="hero-headline">
-            Slutt å gjøre<br />
-            <span class="text-amber-dark">samme jobb</span><br />
-            to ganger
-          </h1>
-
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">For norske små og mellomstore bedrifter</p>
+          <h1>Slutt å gjøre <em>samme jobb</em> to ganger</h1>
           <p class="hero-sub">
-            Automator hjelper norske bedrifter med å bruke det de allerede har – Microsoft 365, Copilot og Power Automate – til å fjerne repetitivt arbeid og frigjøre tid til det som faktisk betyr noe.
+            Vi kartlegger, bygger og lærer opp teamet ditt i Microsoft 365, Power Automate og Copilot, slik at skjemaer, godkjenninger og rapporter går av seg selv.
           </p>
-
           <div class="hero-actions">
-            <a href="#kontakt" class="btn btn-primary">Beskriv din prosess</a>
-            <a href="#slik-fungerer-det" class="btn btn-ghost">Se hvordan det fungerer</a>
+            <a href="#kontakt" class="btn btn-primary">Beskriv prosessen deres <span class="arr" aria-hidden="true">→</span></a>
+            <a href="#demo" class="btn btn-ghost">Se hvordan en flyt fungerer</a>
+          </div>
+          <p class="hero-note">Start med én prosess. Første vurdering er gratis, og du får svar innen 1–2 virkedager.</p>
+        </div>
+
+        <!-- Hoveddemo: start → handling → resultat -->
+        <div class="demo" id="demo">
+          <div class="demo-top">
+            <div class="tabs" role="tablist" aria-label="Velg et eksempel på en automatisert prosess">
+              <button type="button" role="tab" id="tab-0" class="tab" aria-selected="true" aria-controls="demo-panel">Forespørsel og godkjenning</button>
+              <button type="button" role="tab" id="tab-1" class="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1">Månedlig rapport</button>
+              <button type="button" role="tab" id="tab-2" class="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1">Oppfølging av henvendelser</button>
+            </div>
+            <div class="demo-tools">
+              <span class="badge">Illustrativt eksempel</span>
+              <button type="button" class="pp" id="demo-pause">Pause</button>
+            </div>
           </div>
 
-          <p class="hero-trust">
-            Ingen nye systemer å lære. Ingen store investeringer. Bare mer ut av det du allerede betaler for.
-          </p>
-        </div>
+          <div id="demo-panel" class="stage" role="tabpanel" aria-labelledby="tab-0">
+            <noscript><p>Eksempel: Et skjema i Forms sendes til godkjenning i Teams, og resultatet logges i SharePoint.</p></noscript>
+          </div>
 
-        <div class="hero-visual" data-reveal aria-hidden="true">
-          <svg viewBox="0 0 460 460" class="circuit-svg" role="img" aria-label="">
-            <circle cx="230" cy="230" r="178" class="circuit-ring circuit-ring--amber" />
-            <circle cx="230" cy="230" r="178" class="circuit-ring circuit-ring--teal" />
-            <path class="circuit-path circuit-path--amber" d="M70 230 H150 L175 205 H230 L255 230 H330" />
-            <path class="circuit-path circuit-path--teal" d="M390 230 H310 L285 255 H230 L205 230 H130" />
-
-            <g class="circuit-node circuit-node--amber">
-              <circle cx="150" cy="230" r="6" />
-              <circle cx="230" cy="180" r="6" />
-              <circle cx="330" cy="230" r="6" />
-            </g>
-
-            <g class="circuit-node circuit-node--teal">
-              <circle cx="310" cy="230" r="6" />
-              <circle cx="230" cy="280" r="6" />
-              <circle cx="130" cy="230" r="6" />
-            </g>
-          </svg>
-
-          <div class="chip chip--1">Outlook</div>
-          <div class="chip chip--2">Excel</div>
-          <div class="chip chip--3">Teams</div>
-          <div class="chip chip--4">Copilot</div>
-          <div class="chip chip--5">Power Automate</div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ TIDSTYVER MARQUEE ============ -->
-    <section class="thieves" aria-label="Eksempler på tidkrevende, repetitive oppgaver">
-
-      <p class="thieves-label">Kjenner du igjen noe av dette?</p>
-
-      <div class="marquee">
-        <div class="marquee-track">
-          <span class="thief-chip">Kopierer tall mellom Excel-ark</span>
-          <span class="thief-chip">Sender samme e-post hver fredag</span>
-          <span class="thief-chip">Lager rapporter manuelt hver måned</span>
-          <span class="thief-chip">Venter på godkjenninger i innboksen</span>
-          <span class="thief-chip">Registrerer samme data to steder</span>
-          <span class="thief-chip">Svarer på de samme kundespørsmålene</span>
-
-          <span class="thief-chip" aria-hidden="true">Kopierer tall mellom Excel-ark</span>
-          <span class="thief-chip" aria-hidden="true">Sender samme e-post hver fredag</span>
-          <span class="thief-chip" aria-hidden="true">Lager rapporter manuelt hver måned</span>
-          <span class="thief-chip" aria-hidden="true">Venter på godkjenninger i innboksen</span>
-          <span class="thief-chip" aria-hidden="true">Registrerer samme data to steder</span>
-          <span class="thief-chip" aria-hidden="true">Svarer på de samme kundespørsmålene</span>
+          <div class="demo-foot">
+            <div class="compare">
+              <p class="now"><b>I dag:</b> <span id="demo-before"></span></p>
+              <p class="then"><b>Med flyt:</b> <span id="demo-after"></span></p>
+            </div>
+            <div class="result" id="demo-result">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><path d="m7.5 12.5 3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="demo-result-text"></span>
+            </div>
+          </div>
+          <p class="demo-note">Eksemplene er forenklede og ikke fra et kundeprosjekt. Hvordan en flyt bygges, avhenger av systemene og lisensene dere har.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ VERDIFORSLAG: M365 ============ -->
-    <section id="verdiforslag" class="section">
-      <div class="mx-auto max-w-7xl px-6 lg:px-8">
-
+    <!-- ============ KJENNER DU IGJEN DETTE? ============ -->
+    <section id="tidstyver" class="section">
+      <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Verktøyet du allerede har</p>
-          <h2 class="section-title">Du betaler sannsynligvis for løsningen allerede</h2>
-
-          <p class="section-sub">
-            De fleste norske bedrifter har Microsoft 365-lisenser – og hos mange ligger Copilot og Power Automate nesten ubrukt. Før vi snakker om nye systemer, finner vi ut hvor mye av det du allerede har som kan jobbe for deg.
-          </p>
+          <p class="eyebrow">Arbeid du kan slippe</p>
+          <h2 class="section-title">Kjenner du igjen noe av dette?</h2>
+          <p class="section-sub">Oppgaver som går om og om igjen, følger faste regler og involverer flere systemer, er ofte gode kandidater for en flyt.</p>
         </div>
 
-        <div class="value-grid" data-reveal>
-
-          <article class="value-card">
-            <div class="value-icon value-icon--amber">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/>
-              </svg>
-            </div>
-
-            <h3 class="value-title">Microsoft Copilot</h3>
-
-            <p class="value-text">
-              Copilot kan skrive førsteutkast, oppsummere lange tråder, og lage møtenotater – men bare hvis det settes opp riktig og brukes der det faktisk sparer tid. Vi viser teamet ditt hvor det gir mest igjen, i Word, Outlook og Teams.
-            </p>
-          </article>
-
-          <article class="value-card">
-            <div class="value-icon value-icon--teal">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12h5l2-3h4l2 3h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="5" cy="12" r="1.8" fill="currentColor"/>
-                <circle cx="12" cy="9" r="1.8" fill="currentColor"/>
-                <circle cx="19" cy="12" r="1.8" fill="currentColor"/>
-              </svg>
-            </div>
-
-            <h3 class="value-title">Power Automate</h3>
-
-            <p class="value-text">
-              Power Automate kobler sammen appene du allerede bruker – Excel, SharePoint, Outlook, Teams – og flytter data mellom dem automatisk. Vi bygger flytene som fjerner manuelle steg, uten at det krever en utviklerstab.
-            </p>
-          </article>
-
-        </div>
-
-        <p class="usp-banner">
-          <strong>Vårt poeng er enkelt:</strong> vi starter alltid med å se hva som finnes i lisensene du allerede har, før vi foreslår noe nytt og dyrt.
-        </p>
-
+        <ul class="tasks">
+          <li class="task">
+            <span class="task-old">Kopierer tall mellom Excel-ark</span>
+            <span class="task-new"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>En flyt henter og oppdaterer tallene</span>
+          </li>
+          <li class="task">
+            <span class="task-old">Sender samme e-post hver fredag</span>
+            <span class="task-new"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>E-posten sendes av seg selv til fast tid</span>
+          </li>
+          <li class="task">
+            <span class="task-old">Lager rapporter manuelt hver måned</span>
+            <span class="task-new"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rapporten settes sammen og sendes automatisk</span>
+          </li>
+          <li class="task">
+            <span class="task-old">Venter på godkjenninger i innboksen</span>
+            <span class="task-new"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Godkjenning i Teams, med påminnelse</span>
+          </li>
+          <li class="task">
+            <span class="task-old">Registrerer samme data to steder</span>
+            <span class="task-new"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Skrives inn én gang og oppdateres begge steder</span>
+          </li>
+          <li class="task">
+            <span class="task-old">Svarer på de samme kundespørsmålene</span>
+            <span class="task-new"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Copilot lager førsteutkast, du godkjenner</span>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- ============ TJENESTER ============ -->
-    <section id="tjenester" class="section section--alt">
-      <div class="mx-auto max-w-7xl px-6 lg:px-8">
-
+    <section id="tjenester" class="section section--mint">
+      <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Tjenester</p>
           <h2 class="section-title">Tre måter vi kan hjelpe</h2>
-
-          <p class="section-sub">
-            Fra en enkel samtale om hvor tiden forsvinner, til en ferdig automatisering teamet ditt kan bruke selv.
-          </p>
+          <p class="section-sub">Fra en samtale om hvor tiden forsvinner, til en ferdig automatisering teamet ditt kan bruke selv.</p>
         </div>
 
-        <div class="services-grid" data-reveal>
-
-          <article class="service-card">
-            <span class="service-tag">Rådgivning</span>
-            <h3 class="service-title">Kartlegging og rådgivning</h3>
-            <p class="service-text">
-              Vi går gjennom prosessene deres og peker på hvor automatisering gir mest tid tilbake – og hvor det rett og slett ikke er verdt det. Du sitter igjen med en konkret prioritert liste.
-            </p>
+        <div class="cards cards--3" data-reveal>
+          <article class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <span class="tag">Rådgivning</span>
+            <h3>Kartlegging og rådgivning</h3>
+            <p>Vi går gjennom prosessene deres og peker på hvor automatisering gir mest tid tilbake, og hvor det ikke er verdt det. Du får en konkret, prioritert liste.</p>
           </article>
-
-          <article class="service-card service-card--featured">
-            <span class="service-tag">Bygging</span>
-            <h3 class="service-title">Skreddersydd automatisering</h3>
-            <p class="service-text">
-              Vi designer og setter opp automatiseringen for deg – fra enkle varslinger og dataflyt mellom systemer, til AI-agenter som håndterer hele arbeidsflyter med Power Automate og Copilot.
-            </p>
+          <article class="card card--featured">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="7" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="17" r="2" fill="currentColor"/><path d="M7 11.2 10.2 8.2M13.8 8.2 17 11.2M17 13l-3.2 3M10.2 15.8 7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <span class="tag">Bygging</span>
+            <h3>Skreddersydd automatisering</h3>
+            <p>Vi designer og setter opp automatiseringen for deg, fra enkle varsler og dataflyt mellom systemer til flyter som håndterer hele arbeidsprosesser i Power Automate og Copilot.</p>
           </article>
-
-          <article class="service-card">
-            <span class="service-tag">Opplæring</span>
-            <h3 class="service-title">Opplæring av teamet</h3>
-            <p class="service-text">
-              En automatisering er bare verdt noe hvis folk faktisk bruker den. Vi lærer opp de ansatte som skal eie løsningen, slik at den lever videre lenge etter at vi er ferdige.
-            </p>
+          <article class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 9 9-4.5L21 9l-9 4.5L3 9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 11.5V16c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <span class="tag">Opplæring</span>
+            <h3>Opplæring av teamet</h3>
+            <p>En automatisering er bare verdt noe hvis folk bruker den. Vi lærer opp dem som skal eie løsningen, slik at den lever videre etter at vi er ferdige.</p>
           </article>
-
         </div>
+      </div>
+    </section>
+
+    <!-- ============ MICROSOFT 365 ============ -->
+    <section id="verdiforslag" class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Verktøyene dere allerede har</p>
+          <h2 class="section-title">Mye av løsningen ligger ofte i Microsoft 365</h2>
+          <p class="section-sub">De fleste norske bedrifter bruker Microsoft 365, men har tatt i bruk lite av automatiseringen. Vi ser først på hva dere har, før vi foreslår noe nytt.</p>
+        </div>
+
+        <div class="cards cards--2" data-reveal>
+          <article class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+            <h3>Microsoft Copilot</h3>
+            <p>Copilot kan skrive førsteutkast, oppsummere lange tråder og lage møtenotater, men bare hvis det settes opp riktig og brukes der det sparer tid. Vi viser teamet hvor det gir mest igjen, i Word, Outlook og Teams.</p>
+          </article>
+          <article class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h5l2-3h4l2 3h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="9" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></div>
+            <h3>Power Automate</h3>
+            <p>Power Automate kobler sammen appene dere bruker, som Excel, SharePoint, Outlook og Teams, og flytter data mellom dem automatisk. Vi bygger flytene som fjerner manuelle steg, uten at dere trenger egne utviklere.</p>
+          </article>
+        </div>
+
+        <p class="note" data-reveal><strong>Vårt utgangspunkt:</strong> vi starter med lisensene dere allerede har. Noen funksjoner krever tilleggslisens, og det sier vi fra om tidlig.</p>
       </div>
     </section>
 
     <!-- ============ SLIK FUNGERER DET ============ -->
-    <section id="slik-fungerer-det" class="section">
-      <div class="mx-auto max-w-7xl px-6 lg:px-8">
-
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Prosessen</p>
-          <h2 class="section-title">Slik fungerer det</h2>
+    <section id="slik-fungerer-det" class="section section--mint">
+      <div class="wrap process-grid">
+        <div class="process-head" data-reveal>
+          <p class="eyebrow">Slik fungerer det</p>
+          <h2 class="section-title">Du trenger bare én prosess for å komme i gang</h2>
+          <p class="section-sub">Ingen kravspesifikasjon. Fortell oss med egne ord hva som tar tid, så tar vi det derfra.</p>
+          <p style="margin-top:1.5rem"><a href="#kontakt" class="btn btn-primary">Beskriv prosessen deres <span class="arr" aria-hidden="true">→</span></a></p>
         </div>
 
-        <ol class="process-list" data-reveal>
-
-          <li class="process-step">
-            <span class="process-num">01</span>
-            <h3 class="process-title">Vi snakker</h3>
-            <p class="process-text">
-              En kort, uforpliktende samtale om hvordan dere jobber i dag, og hvor det kjennes tyngst.
-            </p>
+        <ol class="steps" id="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Du beskriver én prosess</h3>
+            <p>Noen setninger i skjemaet er nok. Stort eller smått, det spiller ingen rolle.</p>
           </li>
-
-          <li class="process-step">
-            <span class="process-num">02</span>
-            <h3 class="process-title">Vi kartlegger</h3>
-            <p class="process-text">
-              Vi identifiserer hvilke oppgaver som stjeler mest tid, og hvor mye av Microsoft 365-lisensen som allerede kan løse det.
-            </p>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Du får en første vurdering</h3>
+            <p>Vi svarer innen 1–2 virkedager med en uforpliktende vurdering av hva som kan automatiseres, og hva det vil innebære.</p>
           </li>
-
-          <li class="process-step">
-            <span class="process-num">03</span>
-            <h3 class="process-title">Vi automatiserer</h3>
-            <p class="process-text">
-              Vi bygger løsningen, tester den på ekte prosesser, og lærer opp teamet ditt til å bruke og forvalte den.
-            </p>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Vi kartlegger sammen</h3>
+            <p>Vi finner ut hvilke oppgaver som stjeler mest tid, og hvor mye Microsoft 365-lisensene dere har allerede kan løse.</p>
           </li>
-
+          <li class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Vi bygger, tester og lærer opp</h3>
+            <p>Vi setter opp flyten, tester den på ekte prosesser og lærer opp teamet til å bruke og forvalte den.</p>
+          </li>
         </ol>
-
       </div>
     </section>
 
-    <!-- ============ KONTAKT / PRISFORESPØRSEL ============ -->
-    <section id="kontakt" class="section section--contact">
-      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <!-- ============ SLIK JOBBER VI ============ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Slik jobber vi</p>
+          <h2 class="section-title">Ærlig om hva som lønner seg</h2>
+        </div>
+        <div class="cards cards--3" data-reveal>
+          <article class="card">
+            <h3>Én prosess om gangen</h3>
+            <p>Du trenger ikke en ferdig plan. Start med oppgaven som irriterer mest, så ser vi videre derfra.</p>
+          </article>
+          <article class="card">
+            <h3>Vi sier fra hvis det ikke lønner seg</h3>
+            <p>Ikke alt bør automatiseres. Hvis automatisering ikke er svaret, får du høre det.</p>
+          </article>
+          <article class="card">
+            <h3>Dere eier løsningen</h3>
+            <p>Vi lærer opp dem som skal bruke og forvalte flyten, så dere ikke blir avhengige av oss.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section id="kontakt" class="section section--mint">
+      <div class="wrap">
         <div class="contact-grid">
 
-          <div class="contact-intro" data-reveal>
-            <p class="eyebrow eyebrow--light">Pristilbud</p>
+          <div data-reveal>
+            <p class="eyebrow">Første vurdering</p>
             <h2 class="contact-title">Fortell oss hva som stjeler tiden din</h2>
-
-            <p class="contact-sub">
-              Beskriv prosessen under – stort eller smått. Vi svarer med en uforpliktende vurdering av hva som kan automatiseres, og et konkret pristilbud.
-            </p>
-
-            <ul class="contact-points">
+            <p class="contact-sub">Beskriv prosessen i skjemaet, stor eller liten. Vi svarer med en uforpliktende vurdering av hva som kan automatiseres, og et konkret pristilbud.</p>
+            <ul class="points">
               <li>Svar innen 1–2 virkedager</li>
               <li>Ingen kostnad for første vurdering</li>
               <li>Vi sier ærlig fra hvis automatisering ikke er svaret</li>
             </ul>
           </div>
 
-          <form
-            id="contact-form"
-            class="contact-form"
-            data-reveal
-            action="https://formspree.io/f/mdegyrgp"
-            method="POST"
-            novalidate
-          >
+          <form id="contact-form" class="contact-form" data-reveal action="https://formspree.io/f/mdegyrgp" method="POST" novalidate>
 
             <!-- Honeypot mot spam. Skal være tomt for vanlige brukere. -->
-            <input
-              type="text"
-              name="_gotcha"
-              tabindex="-1"
-              autocomplete="off"
-              style="display:none"
-            />
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" />
+
+            <div class="examples">
+              <span>Trenger du en start? Velg et eksempel:</span>
+              <button type="button" class="chip" data-example="Vi mottar forespørsler på e-post, og en leder må godkjenne før noe kan gjøres. Svaret må deretter føres inn i et Excel-ark eller en liste.">Godkjenning</button>
+              <button type="button" class="chip" data-example="Hver måned henter vi tall fra flere Excel-ark og setter sammen en rapport for hånd, før den sendes på e-post.">Rapportering</button>
+              <button type="button" class="chip" data-example="Henvendelser kommer inn i en felles innboks. Noen må lese, sortere og fordele dem, og følge opp at de blir besvart.">Henvendelser</button>
+            </div>
 
             <div class="form-row">
-              <label for="navn">
-                Navn <span aria-hidden="true">*</span>
-              </label>
+              <label for="navn">Navn <span aria-hidden="true">*</span></label>
               <input type="text" id="navn" name="navn" autocomplete="name" required />
             </div>
 
             <div class="form-row">
-              <label for="bedrift">
-                Bedrift <span aria-hidden="true">*</span>
-              </label>
+              <label for="bedrift">Bedrift <span aria-hidden="true">*</span></label>
               <input type="text" id="bedrift" name="bedrift" autocomplete="organization" required />
             </div>
 
             <div class="form-row form-row--split">
-
               <div>
-                <label for="epost">
-                  E-post <span aria-hidden="true">*</span>
-                </label>
+                <label for="epost">E-post <span aria-hidden="true">*</span></label>
                 <input type="email" id="epost" name="epost" autocomplete="email" required />
               </div>
-
               <div>
                 <label for="telefon">Telefon</label>
                 <input type="tel" id="telefon" name="telefon" autocomplete="tel" />
               </div>
-
             </div>
 
             <div class="form-row">
               <label for="ansatte">Antall ansatte</label>
-
               <select id="ansatte" name="ansatte">
                 <option value="">Velg …</option>
                 <option value="1-5">1–5</option>
@@ -458,17 +595,8 @@
             </div>
 
             <div class="form-row">
-              <label for="prosess">
-                Beskriv prosessen du vil automatisere <span aria-hidden="true">*</span>
-              </label>
-
-              <textarea
-                id="prosess"
-                name="prosess"
-                rows="4"
-                required
-                placeholder="F.eks: Hver uke kopierer vi tall fra fakturasystemet inn i et Excel-ark for rapportering …"
-              ></textarea>
+              <label for="prosess">Beskriv prosessen du vil automatisere <span aria-hidden="true">*</span></label>
+              <textarea id="prosess" name="prosess" rows="4" required placeholder="F.eks: Hver uke kopierer vi tall fra fakturasystemet inn i et Excel-ark for rapportering …"></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">
@@ -477,10 +605,7 @@
 
             <p class="form-status" role="status" aria-live="polite"></p>
 
-            <p class="form-privacy">
-              Vi bruker informasjonen kun til å svare på forespørselen din. Ingen spam.
-            </p>
-
+            <p class="form-privacy">Vi bruker informasjonen kun til å svare på forespørselen din. Ingen spam.</p>
           </form>
 
         </div>
@@ -491,115 +616,377 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
-    <div class="mx-auto max-w-7xl px-6 lg:px-8">
-
+    <div class="wrap">
       <div class="footer-grid">
-
-        <div class="footer-brand">
-          <img
-            src="assets/logo-footer.png"
-            alt="Automator.no – Smarte AI-agenter og dataautomatisering for næringslivet"
-            width="240"
-            height="207"
-            class="footer-logo"
-          />
+        <div>
+          <img src="assets/logo-footer.png" alt="Automator.no – Smarte AI-agenter og dataautomatisering for næringslivet" width="240" height="207" class="footer-logo" />
         </div>
-
-        <nav class="footer-nav" aria-label="Footer-navigasjon">
-          <h2 class="footer-heading">Navigasjon</h2>
-          <a href="#verdiforslag">Microsoft 365</a>
+        <nav aria-label="Footer-navigasjon">
+          <h2>Navigasjon</h2>
+          <a href="#demo">Eksempel</a>
           <a href="#tjenester">Tjenester</a>
+          <a href="#verdiforslag">Microsoft 365</a>
           <a href="#slik-fungerer-det">Slik fungerer det</a>
-          <a href="#kontakt">Få et pristilbud</a>
+          <a href="#kontakt">Få en første vurdering</a>
         </nav>
-
         <div class="footer-contact">
-          <h2 class="footer-heading">Kontakt</h2>
+          <h2>Kontakt</h2>
           <a href="mailto:post@automator.no">post@automator.no</a>
           <a href="tel:+4741762300">+47 41 76 23 00</a>
           <p>Norge</p>
         </div>
-
       </div>
-
       <div class="footer-bottom">
         <p>© <span id="year"></span> Automator.no. Alle rettigheter reservert.</p>
         <a href="#">Personvern</a>
       </div>
-
     </div>
   </footer>
 
   <!-- Bekreftelse etter vellykket innsending -->
-  <dialog
-    id="contact-confirmation"
-    aria-labelledby="confirmation-title"
-    aria-describedby="confirmation-text"
-  >
+  <dialog id="contact-confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-text">
     <span class="confirmation-icon" aria-hidden="true">✓</span>
-
-    <h2 id="confirmation-title">
-      Takk for forespørselen!
-    </h2>
-
-    <p id="confirmation-text">
-      Vi har mottatt forespørselen din og svarer deg innen 1–2 virkedager.
-    </p>
-
+    <h2 id="confirmation-title">Takk for forespørselen!</h2>
+    <p id="confirmation-text">Vi har mottatt forespørselen din og svarer deg innen 1–2 virkedager.</p>
     <form method="dialog" class="confirmation-actions">
       <button type="submit" class="btn btn-primary" autofocus>OK</button>
     </form>
   </dialog>
 
   <script>
-    (() => {
-      const form = document.getElementById('contact-form');
-      const dialog = document.getElementById('contact-confirmation');
-      const status = form.querySelector('.form-status');
-      const button = form.querySelector('button[type="submit"]');
-      const label = button.querySelector('.btn-label');
-      const originalLabel = label.textContent;
+  (() => {
+    'use strict';
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const h = (tag, cls, txt) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (txt != null) e.textContent = txt;
+      return e;
+    };
+    const hasIO = 'IntersectionObserver' in window;
+    const reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduce = reduceMq.matches;
 
-      let pending = false;
+    $('#year').textContent = new Date().getFullYear();
 
-      if (
-        typeof dialog.showModal !== 'function' ||
-        typeof window.fetch !== 'function'
-      ) {
+    /* ---------- Header og mobilmeny ---------- */
+    const header = $('#site-header');
+    const toggle = $('#nav-toggle');
+    const menu = $('#mobile-menu');
+    const setMenu = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
+      menu.hidden = !open;
+    };
+    toggle.addEventListener('click', () => setMenu(menu.hidden));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); }
+    });
+
+    /* ---------- Avsløring ved rulling (kun lett aksent) ---------- */
+    const reveals = $$('[data-reveal]');
+    if (hasIO && !reduce) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('in'));
+    }
+
+    /* ---------- Animasjon 3: manuelle oppgaver strykes og erstattes ---------- */
+    const tasks = $$('.task');
+    if (hasIO && !reduce) {
+      const taskIo = new IntersectionObserver((entries) => {
+        let n = 0;
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.style.setProperty('--i', n++);
+            en.target.classList.add('in');
+            taskIo.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.6 });
+      tasks.forEach((t) => taskIo.observe(t));
+    } else {
+      tasks.forEach((t) => t.classList.add('in'));
+    }
+
+    /* ---------- Animasjon 4: linje som tegnes mens man ruller ---------- */
+    const steps = $('#steps');
+    const stepEls = $$('.step', steps);
+    let stepTick = false;
+    const updateSteps = () => {
+      stepTick = false;
+      if (reduce) {
+        steps.style.setProperty('--p', 1);
+        stepEls.forEach((s) => s.classList.add('on'));
         return;
       }
+      const line = window.innerHeight * 0.62;
+      const r = steps.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (line - r.top) / r.height));
+      steps.style.setProperty('--p', p.toFixed(3));
+      stepEls.forEach((s) => s.classList.toggle('on', s.getBoundingClientRect().top < line));
+    };
+    const onScroll = () => {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+      if (!stepTick) { stepTick = true; window.requestAnimationFrame(updateSteps); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
 
-      // Handle only this form, before the existing script can submit it again.
-      document.addEventListener('submit', async (event) => {
-        if (event.target !== form) return;
+    /* ---------- Animasjon 1 og 2: hoveddemo ---------- */
+    const SCEN = [
+      {
+        before: 'E-post frem og tilbake, og noen må huske å føre svaret inn i en liste.',
+        after: 'Skjema, ett klikk i Teams, og loggen i SharePoint skriver seg selv.',
+        result: 'Forespørselen er godkjent og logget, uten at noen kopierte noe.',
+        nodes: [
+          { app: 'Forms', ic: 'F', cls: 'forms', title: 'Skjema sendes inn', lines: ['Hva: Innkjøp av programvare', 'Beløp: 4 200 kr', 'Fra: Ansatt i salg'], stat: 'Mottatt' },
+          { app: 'Teams', ic: 'T', cls: 'teams', title: 'Leder får et godkjenningskort', lines: ['«Kan dette godkjennes?»'], btns: ['Godkjenn', 'Avslå'], stat: 'Godkjent' },
+          { app: 'SharePoint', ic: 'S', cls: 'sp', title: 'Resultatet logges i listen', lines: ['Status: Godkjent', 'Tidspunkt settes automatisk', 'Den ansatte får beskjed'], stat: 'Logget' }
+        ]
+      },
+      {
+        before: 'Noen kopierer tall mellom ark og limer dem inn i en mal, hver måned.',
+        after: 'Flyten henter tallene, setter sammen rapporten og sender den.',
+        result: 'Rapporten er sendt og lagret, uten manuell sammenstilling.',
+        nodes: [
+          { app: 'Excel', ic: 'X', cls: 'xl', title: 'Tallene ligger i regnearket', lines: ['Salg per uke', 'Oppdateres av flere i teamet'], stat: 'Hentet' },
+          { app: 'Power Automate', ic: 'PA', cls: 'pa', title: 'Flyten setter sammen rapporten', lines: ['Summerer tallene', 'Lager en oppsummering', 'Kjører den første i hver måned'], stat: 'Ferdig' },
+          { app: 'Outlook', ic: 'O', cls: 'ol', title: 'Rapporten sendes ut', lines: ['Til: ledergruppen', 'Fast tidspunkt hver måned', 'Kopi lagres i SharePoint'], stat: 'Sendt' }
+        ]
+      },
+      {
+        before: 'Noen må lese hver e-post, avgjøre hvem som tar den og huske å følge opp.',
+        after: 'Flyten fordeler saken og minner på. Mennesker svarer fortsatt kundene.',
+        result: 'Henvendelsen er fordelt, og ansvarlig blir minnet på den hvis den blir liggende.',
+        nodes: [
+          { app: 'Outlook', ic: 'O', cls: 'ol', title: 'Henvendelse kommer inn', lines: ['Fra: kunde', 'Emne: Spørsmål om levering'], stat: 'Mottatt' },
+          { app: 'Power Automate', ic: 'PA', cls: 'pa', title: 'Flyten sorterer og tildeler', lines: ['Leser emne og avsender', 'Velger ansvarlig person', 'Starter en frist'], stat: 'Tildelt' },
+          { app: 'Teams', ic: 'T', cls: 'teams', title: 'Ansvarlig får varsel', lines: ['Ny sak til deg', 'Påminnelse hvis den blir liggende'], stat: 'Varslet' }
+        ]
+      }
+    ];
 
+    const stage = $('#demo-panel');
+    const tabs = $$('[role="tab"]');
+    const beforeEl = $('#demo-before');
+    const afterEl = $('#demo-after');
+    const resultEl = $('#demo-result');
+    const resultText = $('#demo-result-text');
+    const pauseBtn = $('#demo-pause');
+    const demo = $('#demo');
+    let nodes = [];
+    let conns = [];
+    let current = 0;
+    let runId = 0;
+    let paused = false;
+    let visible = false;
+    const CANCEL = {};
+
+    const buildStage = (sc) => {
+      stage.textContent = '';
+      nodes = []; conns = [];
+      sc.nodes.forEach((n, i) => {
+        if (i) {
+          const c = h('div', 'conn');
+          c.setAttribute('aria-hidden', 'true');
+          c.append(h('span', 'rail'), h('span', 'rail-fill'), h('span', 'packet'));
+          stage.append(c);
+          conns.push(c);
+        }
+        const el = h('article', 'node');
+        const top = h('div', 'node-top');
+        const ic = h('span', 'app app-' + n.cls, n.ic);
+        ic.setAttribute('aria-hidden', 'true');
+        top.append(ic, h('span', 'app-name', n.app), h('span', 'stat', n.stat));
+        const ul = h('ul');
+        n.lines.forEach((t) => ul.append(h('li', null, t)));
+        if (n.btns) {
+          const li = h('li', 'fake-btns');
+          n.btns.forEach((b, k) => li.append(h('span', 'fake-btn' + (k ? ' alt' : ''), b)));
+          ul.append(li);
+        }
+        el.append(top, h('h3', null, n.title), ul);
+        stage.append(el);
+        nodes.push(el);
+      });
+      beforeEl.textContent = sc.before;
+      afterEl.textContent = sc.after;
+      resultText.textContent = sc.result;
+    };
+
+    const resetStage = () => {
+      nodes.forEach((n) => {
+        n.classList.remove('active', 'done');
+        $$('li', n).forEach((li) => li.classList.remove('in'));
+        $$('.fake-btn', n).forEach((b) => b.classList.remove('pressed'));
+      });
+      conns.forEach((c) => c.classList.remove('go', 'on'));
+      resultEl.classList.remove('in');
+    };
+
+    const showFinal = () => {
+      nodes.forEach((n) => {
+        n.classList.add('done');
+        $$('li', n).forEach((li) => li.classList.add('in'));
+        const b = $('.fake-btn', n);
+        if (b) b.classList.add('pressed');
+      });
+      conns.forEach((c) => c.classList.add('on'));
+      resultEl.classList.add('in');
+    };
+
+    const tick = (ms) => new Promise((r) => setTimeout(r, ms));
+    const sleep = async (ms, id) => {
+      let t = 0;
+      while (t < ms) {
+        await tick(80);
+        if (id !== runId) throw CANCEL;
+        if (!paused && visible && !document.hidden) t += 80;
+      }
+    };
+
+    const play = async (id) => {
+      try {
+        while (id === runId) {
+          resetStage();
+          await sleep(600, id);
+          for (let i = 0; i < nodes.length; i++) {
+            if (i > 0) {
+              conns[i - 1].classList.add('go', 'on');
+              await sleep(950, id);
+              conns[i - 1].classList.remove('go');
+            }
+            nodes[i].classList.add('active');
+            for (const li of $$('li', nodes[i])) {
+              li.classList.add('in');
+              await sleep(380, id);
+            }
+            const press = $('.fake-btn', nodes[i]);
+            if (press) {
+              await sleep(500, id);
+              press.classList.add('pressed');
+              await sleep(600, id);
+            }
+            nodes[i].classList.remove('active');
+            nodes[i].classList.add('done');
+            await sleep(250, id);
+          }
+          resultEl.classList.add('in');
+          await sleep(4500, id);
+        }
+      } catch (err) {
+        if (err !== CANCEL) throw err;
+      }
+    };
+
+    const select = (i, focus) => {
+      current = i;
+      tabs.forEach((t, k) => {
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      stage.setAttribute('aria-labelledby', tabs[i].id);
+      buildStage(SCEN[i]);
+      const id = ++runId;
+      if (reduce) showFinal(); else play(id);
+      if (focus) tabs[i].focus();
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i, false));
+      t.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        let n = null;
+        if (e.key === 'ArrowRight') n = i === last ? 0 : i + 1;
+        else if (e.key === 'ArrowLeft') n = i === 0 ? last : i - 1;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = last;
+        if (n !== null) { e.preventDefault(); select(n, true); }
+      });
+    });
+
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      pauseBtn.textContent = paused ? 'Spill av' : 'Pause';
+    });
+
+    const syncMotion = () => {
+      reduce = reduceMq.matches;
+      pauseBtn.hidden = reduce;
+      select(current, false);
+      updateSteps();
+    };
+    if (reduceMq.addEventListener) reduceMq.addEventListener('change', syncMotion);
+
+    if (hasIO) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => { visible = en.isIntersecting; });
+      }, { threshold: 0.25 }).observe(demo);
+    } else {
+      visible = true;
+    }
+
+    pauseBtn.hidden = reduce;
+    select(0, false);
+
+    /* ---------- Eksempler som fyller ut beskrivelsen ---------- */
+    const area = $('#prosess');
+    let lastExample = '';
+    $$('[data-example]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const t = b.dataset.example;
+        if (!area.value.trim() || area.value === lastExample) {
+          area.value = t;
+          lastExample = t;
+        } else {
+          area.value = area.value.trimEnd() + '\n\n' + t;
+          lastExample = '';
+        }
+        area.focus();
+      });
+    });
+
+    /* ---------- Kontaktskjema (Formspree) ---------- */
+    const form = $('#contact-form');
+    const dialog = $('#contact-confirmation');
+    const statusEl = $('.form-status', form);
+    const button = $('button[type="submit"]', form);
+    const label = $('.btn-label', button);
+    const originalLabel = label.textContent;
+    let pending = false;
+
+    if (typeof dialog.showModal !== 'function' || typeof window.fetch !== 'function') {
+      // Eldre nettleser: la nettleseren validere og sende skjemaet direkte.
+      form.removeAttribute('novalidate');
+    } else {
+      form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        event.stopImmediatePropagation();
-
         if (pending) return;
-
-        status.textContent = '';
-
+        statusEl.textContent = '';
         if (!form.reportValidity()) return;
 
         pending = true;
         button.disabled = true;
         label.textContent = 'Sender …';
-
         let sent = false;
-
         try {
           const response = await fetch(form.action, {
             method: 'POST',
             body: new FormData(form),
-            headers: {
-              Accept: 'application/json'
-            }
+            headers: { Accept: 'application/json' }
           });
-
           sent = response.ok;
-        } catch {
-          // Keep the form values so the visitor can retry.
+        } catch (err) {
+          // Behold det brukeren har skrevet, slik at det kan prøves på nytt.
         } finally {
           pending = false;
           button.disabled = false;
@@ -607,28 +994,19 @@
         }
 
         if (!sent) {
-          status.textContent =
-            'Vi fikk ikke bekreftet innsendingen. Prøv igjen, eller kontakt oss på post@automator.no.';
+          statusEl.textContent = 'Vi fikk ikke bekreftet innsendingen. Prøv igjen, eller kontakt oss på post@automator.no.';
           return;
         }
-
         form.reset();
+        lastExample = '';
         dialog.showModal();
-
-      }, true);
-
-      // Keep the confirmation open until the visitor presses OK.
-      dialog.addEventListener('cancel', (event) => {
-        event.preventDefault();
       });
 
-      dialog.addEventListener('close', () => {
-        button.focus();
-      });
-    })();
+      // Bekreftelsen blir stående til besøkende trykker OK.
+      dialog.addEventListener('cancel', (event) => event.preventDefault());
+      dialog.addEventListener('close', () => button.focus());
+    }
+  })();
   </script>
-
-  <script src="js/script.js"></script>
-
 </body>
 </html>
